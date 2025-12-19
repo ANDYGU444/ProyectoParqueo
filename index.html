@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de Sesión - Panel de Administración</title>
+    <link rel="shortcut icon" href="img/tukiCompany.png">
+    <style>
+        :root {
+            --primary-color: #4a76ee;
+            --primary-dark: #3a5fcc;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --border-color: #333;
+            --error-color: #f44336;
+            --success-color: #4caf50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 24px;
+            font-size: 24px;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-color);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(74, 118, 238, 0.2);
+        }
+
+        input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(74, 118, 238, 0.1);
+        }
+
+        .form-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .alert-error {
+            background-color: rgba(244, 67, 54, 0.1);
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
+        }
+
+        .alert-success {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+        }
+
+        .generated-username {
+            background-color: rgba(74, 118, 238, 0.1);
+            border: 1px dashed var(--primary-color);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Formulario de Login -->
+    <div id="loginSection" class="form-section active">
+      <h1>🔐 Acceso al Panel de Administración</h1>
+      
+      <div id="loginAlert" class="alert" style="display: none;"></div>
+      
+      <form id="formLogin">
+        <div class="form-group">
+          <input type="text" id="usuario" placeholder="👤 Usuario" required>
+        </div>
+        
+        <div class="form-group password-container">
+          <input type="password" id="contrasena" placeholder="🔑 Contraseña" required>
+          <button type="button" class="toggle-password" onclick="togglePassword('contrasena')">👁️</button>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Ingresar</button>
+        <button type="button" class="btn btn-secondary" onclick="showRegisterSection()">Crear Usuario</button>
+      </form>
+    </div>
+        
+        <!-- Formulario de Registro -->
+        <div id="registerSection" class="form-section">
+            <div class="form-header">
+                <button class="back-btn" onclick="showLoginSection()">← Volver</button>
+                <h1>Crear Nuevo Usuario</h1>
+            </div>
+            
+            <div id="registerAlert" class="alert" style="display: none;"></div>
+            
+            <form id="formRegister">
+                <div class="form-group">
+                    <input type="text" id="nombre" placeholder="Nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="text" id="apellido1" placeholder="Primer Apellido" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="text" id="apellido2" placeholder="Segundo Apellido" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="text" id="idUsuario" placeholder="ID" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="tel" id="telefono" placeholder="Teléfono" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="email" id="correo" placeholder="Correo Electrónico" required>
+                </div>
+                
+                <div class="generated-username" id="generatedUsername">
+                    Nombre de usuario generado aparecerá aquí
+                </div>
+                
+                <div class="form-group password-container">
+                    <input type="password" id="password" placeholder="Contraseña" required>
+                    <button type="button" class="toggle-password" onclick="togglePassword('password')">👁️</button>
+                </div>
+                
+                <div class="form-group password-container">
+                    <input type="password" id="confirmPassword" placeholder="Confirmar Contraseña" required>
+                    <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">👁️</button>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Registrar Usuario</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Inicializar usuarios en localStorage si no existen
+        if (!localStorage.getItem("usuarios")) {
+            const usuarios = {
+                "admin": {
+                    nombre: "Administrador",
+                    apellido1: "Sistema",
+                    apellido2: "",
+                    id: "admin",
+                    telefono: "0000000000",
+                    correo: "admin@sistema.com",
+                    password: "Admin1234!",
+                    saldo: 0
+                }
+            };
+            localStorage.setItem("usuarios", JSON.stringify(usuarios));
+        }
+
+        // Cambiar entre formularios
+        function showRegisterSection() {
+            document.getElementById('loginSection').classList.remove('active');
+            document.getElementById('registerSection').classList.add('active');
+            document.getElementById('registerAlert').style.display = 'none';
+        }
+
+        function showLoginSection() {
+            document.getElementById('registerSection').classList.remove('active');
+            document.getElementById('loginSection').classList.add('active');
+            document.getElementById('loginAlert').style.display = 'none';
+        }
+
+        // Mostrar/ocultar contraseña
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+            input.setAttribute('type', type);
+        }
+
+        // Generar nombre de usuario automáticamente
+        function generateUsername() {
+            const nombre = document.getElementById('nombre').value.trim();
+            const apellido1 = document.getElementById('apellido1').value.trim();
+            const apellido2 = document.getElementById('apellido2').value.trim();
+
+            if (nombre && apellido1 && apellido2) {
+                const username = (nombre.charAt(0) + apellido1 + apellido2.charAt(0)).toUpperCase();
+                document.getElementById('generatedUsername').textContent = `Nombre de usuario: ${username}`;
+            } else {
+                document.getElementById('generatedUsername').textContent = 'Complete los campos para generar el nombre de usuario';
+            }
+        }
+
+        // Escuchar cambios en los campos de nombre y apellidos
+        document.getElementById('nombre').addEventListener('input', generateUsername);
+        document.getElementById('apellido1').addEventListener('input', generateUsername);
+        document.getElementById('apellido2').addEventListener('input', generateUsername);
+
+        // Validar formato de nombre (solo letras, primera mayúscula)
+        document.getElementById('nombre').addEventListener('blur', function() {
+            const valor = this.value.trim();
+            if (valor) {
+                const regex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
+                if (!regex.test(valor)) {
+                    this.style.borderColor = 'var(--error-color)';
+                    alert('El nombre solo puede contener letras');
+                } else {
+                    this.style.borderColor = 'var(--border-color)';
+                    // Forzar formato "Primera Letra Mayúscula, Resto Minúsculas"
+                    this.value = valor.charAt(0).toUpperCase() + valor.slice(1).toLowerCase();
+                }
+            }
+        });
+
+        // Validar ID (9 dígitos exactos)
+        document.getElementById('idUsuario').addEventListener('blur', function() {
+            const valor = this.value.trim();
+            if (valor) {
+                const regex = /^\d{9}$/;
+                if (!regex.test(valor)) {
+                    this.style.borderColor = 'var(--error-color)';
+                    alert('El ID debe tener exactamente 9 dígitos');
+                } else {
+                    this.style.borderColor = 'var(--border-color)';
+                }
+            }
+        });
+
+        // Validar teléfono (8 dígitos exactos)
+        document.getElementById('telefono').addEventListener('blur', function() {
+            const valor = this.value.trim();
+            if (valor) {
+                const regex = /^\d{8}$/;
+                if (!regex.test(valor)) {
+                    this.style.borderColor = 'var(--error-color)';
+                    alert('El teléfono debe tener exactamente 8 dígitos');
+                } else {
+                    this.style.borderColor = 'var(--border-color)';
+                }
+            }
+        });
+
+        // Forzar correo a minúsculas
+        document.getElementById('correo').addEventListener('blur', function() {
+            this.value = this.value.toLowerCase();
+        });
+
+        // Validar contraseña
+        function validarPassword(password) {
+            const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{10,}$/;
+            return regex.test(password);
+        }
+
+        // Manejar el login
+        document.getElementById('formLogin').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const user = document.getElementById('usuario').value;
+            const pass = document.getElementById('contrasena').value;
+            const alertElement = document.getElementById('loginAlert');
+
+            // Obtener usuarios del localStorage
+            const usuarios = JSON.parse(localStorage.getItem("usuarios") || "{}");
+
+            // Verificar credenciales
+            if (usuarios[user] && usuarios[user].password === pass) {
+                sessionStorage.setItem('autenticado', 'true');
+                sessionStorage.setItem('usuarioActual', user);
+                alertElement.textContent = 'Inicio de sesión exitoso. Redirigiendo...';
+                alertElement.className = 'alert alert-success';
+                alertElement.style.display = 'block';
+
+                // Simular redirección
+                setTimeout(() => {
+                    window.location.href = 'GestionParqueo.html';
+                }, 1500);
+            } else {
+                alertElement.textContent = 'Usuario o contraseña incorrectos';
+                alertElement.className = 'alert alert-error';
+                alertElement.style.display = 'block';
+            }
+        });
+
+        // Manejar el registro
+        document.getElementById('formRegister').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const apellido1 = document.getElementById('apellido1').value.trim();
+            const apellido2 = document.getElementById('apellido2').value.trim();
+            const idUsuario = document.getElementById('idUsuario').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            const alertElement = document.getElementById('registerAlert');
+
+            // Validaciones
+            if (!nombre || !apellido1 || !apellido2 || !idUsuario || !telefono || !correo || !password || !confirmPassword) {
+                alertElement.textContent = 'Todos los campos son obligatorios';
+                alertElement.className = 'alert alert-error';
+                alertElement.style.display = 'block';
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alertElement.textContent = 'Las contraseñas no coinciden';
+                alertElement.className = 'alert alert-error';
+                alertElement.style.display = 'block';
+                return;
+            }
+
+            if (!validarPassword(password)) {
+                alertElement.textContent = 'La contraseña debe tener al menos 10 caracteres, incluyendo una mayúscula, una minúscula, un número y un símbolo especial';
+                alertElement.className = 'alert alert-error';
+                alertElement.style.display = 'block';
+                return;
+            }
+
+            // Generar nombre de usuario
+            const username = (nombre.charAt(0) + apellido1 + apellido2.charAt(0)).toUpperCase();
+
+            // Obtener usuarios existentes
+            const usuarios = JSON.parse(localStorage.getItem("usuarios") || "{}");
+
+            // Verificar si el usuario ya existe
+            if (usuarios[username]) {
+                alertElement.textContent = 'El usuario ya existe';
+                alertElement.className = 'alert alert-error';
+                alertElement.style.display = 'block';
+                return;
+            }
+
+            // Guardar nuevo usuario
+            usuarios[username] = {
+                nombre: nombre,
+                apellido1: apellido1,
+                apellido2: apellido2,
+                id: idUsuario,
+                telefono: telefono,
+                correo: correo,
+                password: password,
+                saldo: 0
+            };
+
+            localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+            alertElement.textContent = `Usuario ${username} registrado con éxito. Ahora puede iniciar sesión.`;
+            alertElement.className = 'alert alert-success';
+            alertElement.style.display = 'block';
+
+            // Limpiar formulario
+            document.getElementById('formRegister').reset();
+            document.getElementById('generatedUsername').textContent = 'Nombre de usuario generado aparecerá aquí';
+
+            // Volver al login después de 2 segundos
+            setTimeout(() => {
+                showLoginSection();
+            }, 2000);
+        });
+
+        // Verificar sesión activa
+        function verificarSessionActiva() {
+            const autenticado = sessionStorage.getItem('autenticado');
+            if (autenticado === 'true') {
+                // Redirigir automáticamente si ya está autenticado
+                window.location.href = 'GestionParqueo.html';
+            }
+        }
+
+        // Llamar esta función cuando se cargue la página de login
+        document.addEventListener('DOMContentLoaded', verificarSessionActiva);
+    </script>
+</body>
+</html>

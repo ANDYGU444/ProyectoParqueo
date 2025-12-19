@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión Parqueo - TukiCompany</title>
+    <link rel="shortcut icon" href="img/tukiCompany.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="img/tukiCompany.png" alt="Icono de TukiCompany" />
+            <h1>Gestión de Parqueo TukiCompany</h1>
+        </div>
+        <div class="estadisticas-header">
+            <div class="contador">
+                <span class="etiqueta">Disponibles:</span>
+                <span id="contador-disponibles" class="valor">0</span>
+            </div>
+            <div class="contador">
+                <span class="etiqueta">Ocupados:</span>
+                <span id="contador-ocupados" class="valor">0</span>
+            </div>
+            <div class="usuario-info">
+                <span class="etiqueta">Usuario:</span>
+                <span id="usuario-actual" class="valor">Invitado</span>
+            </div>
+            <button id="btn-cerrar-sesion" class="btn-logout" title="Cerrar sesión">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="instrucciones">
+            <h3>Haz Click en un espacio para ingresar o retirar un Vehículo</h3>
+            <p>Los espacios verdes están disponibles, los rojos están ocupados</p>
+        </div>
+
+        <!-- Layout de espacios de parqueo -->
+        <section class="layout-parqueo">
+            <!-- Sector Izquierdo -->
+            <div class="sector">
+                <h3>Izquierda (I-)</h3>
+                <div class="espacios" id="sector-izquierda">
+                    <!-- Los espacios se generarán dinámicamente con JavaScript -->
+                </div>
+            </div>
+
+            <!-- Sector Central -->
+            <div class="sector">
+                <h3>Centro (C-)</h3>
+                <div class="espacios" id="sector-centro">
+                    <!-- Los espacios se generarán dinámicamente con JavaScript -->
+                </div>
+            </div>
+
+            <!-- Sector Derecho -->
+            <div class="sector">
+                <h3>Derecha (D-)</h3>
+                <div class="espacios" id="sector-derecha">
+                    <!-- Los espacios se generarán dinámicamente con JavaScript -->
+                </div>
+            </div>
+
+            <!-- Sector Fondo -->
+            <div class="sector">
+                <h3>Fondo (F-)</h3>
+                <div class="espacios" id="sector-fondo">
+                    <!-- Los espacios se generarán dinámicamente con JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para registrar vehículo -->
+    <div id="modal-registro" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar">&times;</span>
+            <h3>Registrar Vehículo</h3>
+            <form id="form-registro">
+                <div class="campo">
+                    <label for="placa">Número de Placa:</label>
+                    <input type="text" id="placa" placeholder="Ejemplo: CRJ-123" required>
+                </div>
+                <div class="campo">
+                    <label for="fecha-entrada">Fecha de Entrada:</label>
+                    <input type="text" id="fecha-entrada" readonly>
+                </div>
+                <div class="campo">
+                    <label for="hora-entrada">Hora de Entrada:</label>
+                    <input type="text" id="hora-entrada" readonly>
+                </div>
+                <div class="campo">
+                    <label for="cliente-mensual">
+                        <input type="checkbox" id="cliente-mensual">
+                        Cliente Mensual
+                    </label>
+                </div>
+                <div class="botones">
+                    <button type="submit" class="primary">Registrar</button>
+                    <button type="button" id="btn-cancelar-registro" class="secondary">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para facturación -->
+    <div id="modal-facturacion" class="modal">
+        <div class="modal-contenido factura">
+            <span class="cerrar">&times;</span>
+            <h3>Factura de Estacionamiento</h3>
+            <div id="contenido-factura">
+                <!-- La factura se generará dinámicamente con JavaScript -->
+            </div>
+            <div class="botones">
+                <button type="button" id="btn-imprimir" class="primary">Imprimir</button>
+                <button type="button" id="btn-cerrar-factura" class="secondary">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de verificación de autenticación -->
+    <div id="modal-autenticacion" class="modal">
+        <div class="modal-contenido">
+            <h3>Acceso Requerido</h3>
+            <p>Debe iniciar sesión para acceder al sistema de gestión de parqueo.</p>
+            <div class="botones">
+                <button type="button" id="btn-ir-login" class="primary">Ir al Login</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>2025. Todos los derechos reservados - TukiCompany</strong></p>
+    </footer>
+
+    <script src="js/parqueo.js"></script>
+</body>
+</html>

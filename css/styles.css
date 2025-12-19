@@ -1,0 +1,618 @@
+/* Estilos generales - Tema Oscuro Mejorado */
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --dark-bg: #0f172a;
+    --dark-surface: #1e293b;
+    --dark-card: #334155;
+    --text-light: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #475569;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, var(--dark-bg) 0%, #1e1b4b 100%);
+    color: var(--text-light);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Header Mejorado */
+header {
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+header img {
+    height: 50px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+.estadisticas-header {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.contador, .usuario-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background: rgba(51, 65, 85, 0.6);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    min-width: 120px;
+    transition: all 0.3s ease;
+}
+
+.contador:hover, .usuario-info:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.etiqueta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+}
+
+.valor {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+#contador-disponibles {
+    color: var(--secondary);
+}
+
+#contador-ocupados {
+    color: var(--danger);
+}
+
+#usuario-actual {
+    color: var(--primary);
+}
+
+/* Estilos para el botón de cerrar sesión - MEJORADO */
+.btn-logout {
+    background: var(--danger);
+    border: 1px solid var(--danger);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(239, 68, 68, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-logout:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn-logout:active {
+    transform: translateY(0);
+}
+
+/* Main Content */
+main {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.instrucciones {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: rgba(30, 41, 59, 0.5);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.instrucciones h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-light);
+}
+
+.instrucciones p {
+    color: var(--text-muted);
+}
+
+/* Layout de parqueo mejorado - AJUSTADO PARA ASEMEJARSE A LA IMAGEN */
+.layout-parqueo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 20px;
+}
+
+.sector {
+    background: var(--dark-surface);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sector:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.sector h3 {
+    margin-top: 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.espacios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+.espacio {
+    height: 90px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    font-weight: 600;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.espacio::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary);
+    opacity: 0.7;
+}
+
+.espacio:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.espacio.disponible {
+    background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+    border: 1px solid #10b981;
+}
+
+.espacio.ocupado {
+    background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%);
+    border: 1px solid #ef4444;
+}
+
+.espacio.ocupado::after {
+    content: "🚗";
+    font-size: 24px;
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    opacity: 0.8;
+}
+
+.espacio .numero {
+    font-weight: bold;
+    font-size: 1rem;
+    z-index: 1;
+}
+
+.espacio .placa {
+    font-size: 0.75rem;
+    margin-top: 5px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--text-light);
+    text-align: center;
+    z-index: 1;
+}
+
+/* Modales mejorados */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-contenido {
+    background: var(--dark-surface);
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border);
+    animation: slideIn 0.3s;
+    position: relative;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.cerrar {
+    color: var(--text-muted);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 1.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+    line-height: 1;
+}
+
+.cerrar:hover {
+    color: var(--text-light);
+}
+
+.campo {
+    margin-bottom: 1.2rem;
+}
+
+.campo.requerido label::after {
+    content: " *";
+    color: var(--danger);
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.campo input[type="text"] {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-light);
+    font-size: 1rem;
+    transition: all 0.3s;
+    box-sizing: border-box;
+}
+
+.campo input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.campo input[type="text"]:valid {
+    border-color: var(--secondary);
+}
+
+.campo input[type="text"]:invalid {
+    border-color: var(--danger);
+}
+
+.campo input[type="text"]:focus:valid {
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.campo input[type="text"]:focus:invalid {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.campo input[type="checkbox"] {
+    margin-right: 0.5rem;
+    transform: scale(1.2);
+}
+
+.botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+button {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+}
+
+button.primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+}
+
+button.primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
+}
+
+button.primary:disabled {
+    background: var(--dark-card);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+button.primary.procesando {
+    background: linear-gradient(135deg, var(--warning), #d97706);
+    position: relative;
+    overflow: hidden;
+}
+
+button.primary.procesando::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+button.primary.exitoso {
+    background: linear-gradient(135deg, var(--secondary), #059669);
+}
+
+button.secondary {
+    background: var(--dark-card);
+    color: var(--text-light);
+    border: 1px solid var(--border);
+}
+
+button.secondary:hover {
+    background: var(--border);
+    transform: translateY(-2px);
+}
+
+/* Estilos para factura compacta */
+.factura {
+    max-width: 380px !important;
+    padding: 1.5rem !important;
+}
+
+#contenido-factura {
+    border: 1px dashed var(--border);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    background: var(--dark-card);
+    border-radius: 10px;
+}
+
+.factura-compacta {
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+.factura-header-compacta {
+    text-align: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px dashed var(--border);
+}
+
+.factura-header-compacta h4 {
+    font-size: 1.2rem;
+    color: var(--primary);
+    margin-bottom: 0.3rem;
+}
+
+.factura-header-compacta p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 0.2rem 0;
+}
+
+.factura-detalles-compacta {
+    margin-bottom: 1rem;
+}
+
+.fila-compacta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+    padding: 0.2rem 0;
+}
+
+.fila-compacta strong {
+    color: var(--text-light);
+}
+
+.fila-compacta.importante {
+    background: rgba(99, 102, 241, 0.1);
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    margin: 0.6rem 0;
+    border-left: 3px solid var(--primary);
+}
+
+.fila-compacta.total {
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.6rem;
+    border-radius: 6px;
+    margin: 0.8rem 0;
+    border: 1px solid var(--secondary);
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.separador-compacto {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 0.8rem 0;
+}
+
+.factura-footer-compacta {
+    text-align: center;
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    border-top: 1px dashed var(--border);
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* Estilos para el modal de autenticación */
+#modal-autenticacion .modal-contenido {
+    text-align: center;
+    max-width: 400px;
+}
+
+#modal-autenticacion p {
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+}
+
+/* Footer mejorado */
+footer {
+    background: rgba(15, 23, 42, 0.9);
+    color: var(--text-muted);
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .layout-parqueo {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    .estadisticas-header {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .contador, .usuario-info {
+        min-width: auto;
+        flex: 1;
+    }
+    .espacios {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+    .espacio {
+        height: 80px;
+    }
+    main {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-contenido {
+        margin: 10% auto;
+        padding: 1.5rem;
+        width: 95%;
+    }
+    .factura {
+        max-width: 350px !important;
+        padding: 1rem !important;
+    }
+    .fila-compacta {
+        font-size: 0.8rem;
+    }
+    .botones {
+        flex-direction: column;
+    }
+    button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
